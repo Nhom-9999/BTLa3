@@ -1,5 +1,6 @@
 #include<iostream>
 #include<string>
+#include<vector>
 using namespace std;
 
 // 1. LOP CHA TRUU TUONG
@@ -102,5 +103,99 @@ public:
         hienThiThongTinChung();
     }
 };
+// 5. PHONG FACTORY
+class PhongFactory {
+public:
+    static PhongTro* taoPhong(int loai, string ma, double dt,
+                              double gia, string tt) {
+        switch (loai) {
+            case 1:
+                return new PhongThuong(ma, dt, gia, tt);
 
+            case 2:
+                return new PhongGacLung(ma, dt, gia, tt);
 
+            case 3:
+                return new PhongKhepKin(ma, dt, gia, tt);
+
+            default:
+                return NULL;
+        }
+    }
+};
+//6. QUAN LY PHONG
+class QuanLyPhong {
+private:
+    vector<PhongTro*> dsPhong;
+
+public:
+    bool kiemTraMaPhong(string ma);
+    void ThemPhong(PhongTro* p);
+    PhongTro* timKiemPhong(string ma);
+    void hienThiDanhSach();
+
+    ~QuanLyPhong();
+};
+bool QuanLyPhong::kiemTraMaPhong(string ma) {
+    for (int i = 0; i < dsPhong.size(); i++) {
+        if (dsPhong[i]->getSoPhong() == ma) {
+            return false;
+        }
+    }
+    return true;
+}
+void QuanLyPhong::ThemPhong(PhongTro* p) {
+    if (p == NULL) {
+        cout << "Phong khong hop le!";
+        return;
+    }
+
+    if (p->getSoPhong().empty()) {
+        cout << "Ma phong khong duoc de trong!";
+        delete p;
+        return;
+    }
+
+    if (p->getDienTich() <= 0 || p->getGiaThue() <= 0) {
+        cout << "Dien tich hoac gia thue khong hop le!";
+        delete p;
+        return;
+    }
+
+    if (!kiemTraMaPhong(p->getSoPhong())) {
+        cout << "Ma phong da ton tai!";
+        delete p;
+        return;
+    }
+
+    dsPhong.push_back(p);
+
+    cout << "Them phong thanh cong!";
+}
+
+PhongTro* QuanLyPhong::timKiemPhong(string ma) {
+    for (int i = 0; i < dsPhong.size(); i++) {
+        if (dsPhong[i]->getSoPhong() == ma) {
+            return dsPhong[i];
+        }
+    }
+
+    return NULL;
+}
+void QuanLyPhong::hienThiDanhSach() {
+    if (dsPhong.empty()) {
+        cout << "Danh sach phong trong!";
+        return;
+    }
+
+    for (int i = 0; i < dsPhong.size(); i++) {
+        cout << "\n===== PHONG " << i + 1 << " =====";
+        dsPhong[i]->hienThiThongTin();
+        cout << endl;
+    }
+}
+QuanLyPhong::~QuanLyPhong() {
+    for (int i = 0; i < dsPhong.size(); i++) {
+        delete dsPhong[i];
+    }
+}
