@@ -1,40 +1,69 @@
 #pragma once
-
-#include <fstream> 
+// Kho du lieu dung chung.
+#include <fstream>
+#include <functional>
+#include <iomanip>
 #include <map>
+#include <memory>
 #include <sstream>
 #include <string>
 #include <utility>
 #include <vector>
+#include "PhongTro.h"   // PhongTro, PhongThuong, PhongGacLung, PhongKhepKin, PhongFactory
 
-struct phong {std::string ma; int loai; long long gia; };
-struct nguoithue {std::string cccd, ten, sdt; };
-struct hopdong {std::string maphong; std::vector<std::string> nguoi; int nuoctheokhoi, soxe, internet; };
-struct chiso { long long diencu, dienmoi, nuoccu, nuocmoi;};
-struct hoadon { long long tong, dathu; int songuoi; };
+struct NguoiThue { std::string cccd, ten, sdt; };
+struct HopDong   { std::string maPhong; std::vector<std::string> nguoi; int nuocTheoKhoi, soXe, internet; };
+struct ChiSo     { long long dienCu, dienMoi, nuocCu, nuocMoi; };
+struct HoaDon    { long long tong, daThu; int soNguoi; };
+using KhoaThang = std::pair<std::string, int>;  
 
+inline int loaiPhong(const PhongTro& p) {
+    if (dynamic_cast<const PhongThuong*>(&p)) return 1;
+    if (dynamic_cast<const PhongGacLung*>(&p)) return 2;
+    return 3;
+}
 
-struct khodulieu {
-    std::map<std::string, phong> Phong;
-    std::map<std::string, nguoithue> Nguoi;
-    std::map<std::string, hopdong> Hopdong;
-    std::map<std::pair<std::string, int>, chiso> Chiso;
-    std::map<std::pair<std::string, int>, hoadon> Hoadon;
-bool luu(const std::string& tep) const {
+class KhoDuLieu {
+    std::map<std::string, std::unique_ptr<PhongTro>> phong;   // private: chi di qua ham ben duoi
+
+public:
+    std::map<std::string, NguoiThue> nguoi;
+    std::map<std::string, HopDong> hopDong;       // khoa: ma phong
+    std::map<KhoaThang, ChiSo> chiSo;
+    std::map<KhoaThang, HoaDon> hoaDon;
+
+    bool themPhong(std::unique_ptr<PhongTro> p) {
+        if (!p || phong.count(p->getSoPhong())) return false;
+        std::string ma = p->getSoPhong();
+        phong[ma] = std::move(p);
+        return true;
+    }
+    PhongTro* timPhong(const std::string& ma) const {
+        auto it = phong.find(ma);
+        return it == phong.end() ? nullptr : it->second.get();
+    }
+    void duyetPhong(const std::function<void(const PhongTro&)>& f) const {
+        for (auto& [k, p] : phong) f(*p);   // goi f -> hienThiThongTin() la ham ao (da hinh)
+    }
+
+    bool luu(const std::string& tep) const {
         std::ofstream f(tep);
-        for (auto& [k, p] : Phong) f << "P|" << k << '|' << p.loai << '|' << p.gia << '\n';
-        for (auto& [k, n] : Nguoi) f << "N|" << k << '|' << n.ten << '|' << n.sdt << '\n';
-        for (auto& [k, h] : Hopdong) {
-            f << "H|" << k << '|' << h.nuoctheokhoi << '|' << h.soxe << '|' << h.internet;
+        f << std::setprecision(15);
+        for (auto& [k, p] : phong)
+            f << "P|" << k << '|' << loaiPhong(*p) << '|' << p->getDienTich() << '|'
+              << p->getGiaThue() << '|' << p->getTrangThai() << '\n';
+        for (auto& [k, n] : nguoi) f << "N|" << k << '|' << n.ten << '|' << n.sdt << '\n';
+        for (auto& [k, h] : hopDong) {
+            f << "H|" << k << '|' << h.nuocTheoKhoi << '|' << h.soXe << '|' << h.internet;
             for (auto& c : h.nguoi) f << '|' << c;
             f << '\n';
         }
-        for (auto& [k, c] : Chiso)
-            f << "C|" << k.first << '|' << k.second << '|' << c.diencu << '|' << c.dienmoi
-              << '|' << c.nuoccu << '|' << c.nuocmoi << '\n';
-        for (auto& [k, h] : Hoadon)
-            f << "D|" << k.first << '|' << k.second << '|' << h.tong << '|' << h.dathu
-              << '|' << h.songuoi << '\n';
+        for (auto& [k, c] : chiSo)
+            f << "C|" << k.first << '|' << k.second << '|' << c.dienCu << '|' << c.dienMoi
+              << '|' << c.nuocCu << '|' << c.nuocMoi << '\n';
+        for (auto& [k, h] : hoaDon)
+            f << "D|" << k.first << '|' << k.second << '|' << h.tong << '|' << h.daThu
+              << '|' << h.soNguoi << '\n';
         f.close();
         return !f.fail();
     }
@@ -49,11 +78,12 @@ bool luu(const std::string& tep) const {
             try {
                 const std::string t = v.at(0), k = v.at(1);
                 auto so = [&](int i) { return std::stoll(v.at(i)); };
-                if (t == "P") Phong[k] = {k, (int)so(2), so(3)};
-                else if (t == "N") Nguoi[k] = {k, v.at(2), v.at(3)};
-                else if (t == "H") Hopdong[k] = {k, {v.begin() + 5, v.end()}, (int)so(2), (int)so(3), (int)so(4)};
-                else if (t == "C") Chiso[{k, (int)so(2)}] = {so(3), so(4), so(5), so(6)};
-                else if (t == "D") Hoadon[{k, (int)so(2)}] = {so(3), so(4), (int)so(5)};
+                if (t == "P") themPhong(std::unique_ptr<PhongTro>(PhongFactory::taoPhong(
+                                  (int)so(2), k, std::stod(v.at(3)), std::stod(v.at(4)), v.at(5))));
+                else if (t == "N") nguoi[k] = {k, v.at(2), v.at(3)};
+                else if (t == "H") hopDong[k] = {k, {v.begin() + 5, v.end()}, (int)so(2), (int)so(3), (int)so(4)};
+                else if (t == "C") chiSo[{k, (int)so(2)}] = {so(3), so(4), so(5), so(6)};
+                else if (t == "D") hoaDon[{k, (int)so(2)}] = {so(3), so(4), (int)so(5)};
             } catch (const std::exception&) { /* bo qua dong hong */ }
         }
     }
