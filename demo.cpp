@@ -69,7 +69,7 @@ public:
 // 2. LOP PHONG THUONG
 class PhongThuong : public PhongTro {
 public:
-    PhongThuong(string ma, double dt, double gia, string tt)
+    PhongThuong(string so, double dt, double gia, string tt)
         : PhongTro(ma, dt, gia, tt) {}
 
     void hienThiThongTin() const override {
@@ -82,7 +82,7 @@ public:
 // 3. LOP PHONG GAC LUNG
 class PhongGacLung : public PhongTro {
 public:
-    PhongGacLung(string ma, double dt, double gia, string tt)
+    PhongGacLung(string so, double dt, double gia, string tt)
         : PhongTro(ma, dt, gia, tt) {}
 
     void hienThiThongTin() const override {
@@ -95,7 +95,7 @@ public:
 // 4. LOP PHONG KHEP KIN
 class PhongKhepKin : public PhongTro {
 public:
-    PhongKhepKin(string ma, double dt, double gia, string tt)
+    PhongKhepKin(string so, double dt, double gia, string tt)
         : PhongTro(ma, dt, gia, tt) {}
 
     void hienThiThongTin() const override {
@@ -106,7 +106,7 @@ public:
 // 5. PHONG FACTORY
 class PhongFactory {
 public:
-    static PhongTro* taoPhong(int loai, string ma, double dt,
+    static PhongTro* taoPhong(int loai, string so, double dt,
                               double gia, string tt) {
         switch (loai) {
             case 1:
@@ -129,16 +129,16 @@ private:
     vector<PhongTro*> dsPhong;
 
 public:
-    bool kiemTraMaPhong(string ma);
+    bool kiemTraSoPhong(string so);
     void ThemPhong(PhongTro* p);
-    PhongTro* timKiemPhong(string ma);
+    PhongTro* timKiemPhong(string so);
     void hienThiDanhSach();
 
     ~QuanLyPhong();
 };
-bool QuanLyPhong::kiemTraMaPhong(string ma) {
+bool QuanLyPhong::kiemTraMaPhong(string so) {
     for (int i = 0; i < dsPhong.size(); i++) {
-        if (dsPhong[i]->getSoPhong() == ma) {
+        if (dsPhong[i]->getSoPhong() == so) {
             return false;
         }
     }
@@ -173,9 +173,9 @@ void QuanLyPhong::ThemPhong(PhongTro* p) {
     cout << "Them phong thanh cong!";
 }
 
-PhongTro* QuanLyPhong::timKiemPhong(string ma) {
+PhongTro* QuanLyPhong::timKiemPhong(string so) {
     for (int i = 0; i < dsPhong.size(); i++) {
-        if (dsPhong[i]->getSoPhong() == ma) {
+        if (dsPhong[i]->getSoPhong() == so) {
             return dsPhong[i];
         }
     }
