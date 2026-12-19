@@ -70,7 +70,7 @@ public:
 class PhongThuong : public PhongTro {
 public:
     PhongThuong(string so, double dt, double gia, string tt)
-        : PhongTro(ma, dt, gia, tt) {}
+        : PhongTro(so, dt, gia, tt) {}
 
     void hienThiThongTin() const override {
         cout << "\nLoai phong: Phong thuong";
@@ -83,7 +83,7 @@ public:
 class PhongGacLung : public PhongTro {
 public:
     PhongGacLung(string so, double dt, double gia, string tt)
-        : PhongTro(ma, dt, gia, tt) {}
+        : PhongTro(so, dt, gia, tt) {}
 
     void hienThiThongTin() const override {
         cout << "\nLoai phong: Phong gac lung";
@@ -96,7 +96,7 @@ public:
 class PhongKhepKin : public PhongTro {
 public:
     PhongKhepKin(string so, double dt, double gia, string tt)
-        : PhongTro(ma, dt, gia, tt) {}
+        : PhongTro(so, dt, gia, tt) {}
 
     void hienThiThongTin() const override {
         cout << "\nLoai phong: Phong khep kin";
@@ -110,13 +110,13 @@ public:
                               double gia, string tt) {
         switch (loai) {
             case 1:
-                return new PhongThuong(ma, dt, gia, tt);
+                return new PhongThuong(so, dt, gia, tt);
 
             case 2:
-                return new PhongGacLung(ma, dt, gia, tt);
+                return new PhongGacLung(so, dt, gia, tt);
 
             case 3:
-                return new PhongKhepKin(ma, dt, gia, tt);
+                return new PhongKhepKin(so, dt, gia, tt);
 
             default:
                 return NULL;
@@ -136,7 +136,7 @@ public:
 
     ~QuanLyPhong();
 };
-bool QuanLyPhong::kiemTraMaPhong(string so) {
+bool QuanLyPhong::kiemTraSoPhong(string so) {
     for (int i = 0; i < dsPhong.size(); i++) {
         if (dsPhong[i]->getSoPhong() == so) {
             return false;
@@ -151,7 +151,7 @@ void QuanLyPhong::ThemPhong(PhongTro* p) {
     }
 
     if (p->getSoPhong().empty()) {
-        cout << "Ma phong khong duoc de trong!";
+        cout << "So phong khong duoc de trong!";
         delete p;
         return;
     }
@@ -162,8 +162,8 @@ void QuanLyPhong::ThemPhong(PhongTro* p) {
         return;
     }
 
-    if (!kiemTraMaPhong(p->getSoPhong())) {
-        cout << "Ma phong da ton tai!";
+    if (!kiemTraSoPhong(p->getSoPhong())) {
+        cout << "So phong da ton tai!";
         delete p;
         return;
     }
