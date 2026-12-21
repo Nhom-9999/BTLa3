@@ -39,12 +39,9 @@ protected:
     vector<HoaDon> DsHoaDon;
 
     // Cac buoc xu ly trong Template Method
-    virtual long long TinhTongTien(
-        const vector<KhoanThuHoaDon>& dsKhoanThu) const;
+    virtual long long TinhTongTien(const vector<KhoanThuHoaDon>& dsKhoanThu) const;
 
-    virtual void ChiaTien(
-        HoaDon& hd,
-        const vector<string>& dsNguoi) const;
+    virtual void ChiaTien(HoaDon& hd,const vector<string>& dsNguoi) const;
 
 public:
     // Ham lap hoa don theo Template Method
