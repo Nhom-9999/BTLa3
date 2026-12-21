@@ -97,7 +97,7 @@ public:
 
 
 // 5. LOP TIEN NUOC THEO DAU NGUOI
-class TienNuocTheoDauNguoi : public KhoanThu {
+class TienNuocTheoDauNguoi : public TienNuoc {
 private:
     int SoNguoi;
     double TienMoiNguoi;
