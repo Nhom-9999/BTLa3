@@ -17,7 +17,9 @@ struct PhanBoTien {
 
 // HOA DON
 class HoaDon {
-public:
+private:
+	friend class HoaDonThang;
+
     string MaPhong;
     string Thang;
 
@@ -26,7 +28,7 @@ public:
 
     long long TongTien;
     bool DaThanhToan;
-
+public:
     HoaDon();
 };
 
