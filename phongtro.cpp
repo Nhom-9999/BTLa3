@@ -61,7 +61,7 @@ void PhongThuong::hienThiThongTin() const {
 
 // PHONG GAC LUNG
 PhongGacLung::PhongGacLung(string so, double dt, double gia, string tt)
-    : PhongTro(so, dt, gia, tt) {}
+    : PhongThuong(so, dt, gia, tt) {}
 
 void PhongGacLung::hienThiThongTin() const {
     cout << "\nLoai phong: Phong gac lung";
@@ -70,7 +70,7 @@ void PhongGacLung::hienThiThongTin() const {
 
 // PHONG KHEP KIN
 PhongKhepKin::PhongKhepKin(string so, double dt, double gia, string tt)
-    : PhongTro(so, dt, gia, tt) {}
+    : PhongGacLung(so, dt, gia, tt) {}
 
 void PhongKhepKin::hienThiThongTin() const {
     cout << "\nLoai phong: Phong khep kin";
