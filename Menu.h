@@ -25,6 +25,7 @@ private:
     void thongKeThu() const;
     void danhSachPhong() const;
     void danhSachHopDong() const;
+    void xemChiTietPhong();
 
     bool themNguoiO(HopDongThue& hd);   // them 1 nguoi vao hop dong, tra ve false neu loi
     void luu() const;                   // ghi du lieu ra file
