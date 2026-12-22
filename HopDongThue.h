@@ -4,13 +4,14 @@
 #include <string>
 #include <vector>
 #include "NguoiThue.h"
+#include "Ngay.h"
 
 class HopDongThue {
 private:
     std::string maHD;
     std::string maPhong;
-    std::string ngayBatDau;
-    std::string ngayKetThuc;
+    Ngay ngayBatDau;
+    Ngay ngayKetThuc;
     double giaThue;
     int soNguoiToiDa;
     bool dangHieuLuc;
@@ -18,20 +19,21 @@ private:
 
 public:
     HopDongThue();
-    HopDongThue(std::string maHD, std::string maPhong, std::string ngayBatDau,
-                std::string ngayKetThuc, double giaThue, int soNguoiToiDa);
+    HopDongThue(std::string maHD, std::string maPhong, Ngay ngayBatDau,
+                Ngay ngayKetThuc, double giaThue, int soNguoiToiDa);
 
     // Tra ve "" neu thanh cong, nguoc lai tra ve noi dung loi
     std::string themNguoiOGhep(const NguoiThue& nt);
-    std::string traPhong(const std::string& ngayTra);
+    std::string traPhong(const Ngay& ngayTra);   // ngay tra khong duoc truoc ngay bat dau
 
     void kiemTraTrangThai() const;
     void xuat() const;
 
     std::string getMaHD() const;
     std::string getMaPhong() const;
-    std::string getNgayBatDau() const;
-    std::string getNgayKetThuc() const;
+    Ngay getNgayBatDau() const;
+    Ngay getNgayKetThuc() const;
+    int soNgayThue() const;             // ngayKetThuc - ngayBatDau (dung operator-)
     double getGiaThue() const;
     int getSoNguoiToiDa() const;
     bool isDangHieuLuc() const;
