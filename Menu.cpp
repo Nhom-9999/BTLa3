@@ -5,12 +5,12 @@
 using namespace std;
 
 // Don gia (VND)
-const long long GIA_DIEN = 1;
-const long long NUOC_KHOI = 2;     // 1 khoi nuoc
-const long long NUOC_NGUOI = 3;    // 1 nguoi / thang
-const long long RAC = 4;
-const long long INTERNET = 5;
-const long long GUI_XE = 6;       // 1 xe / thang
+const long long GIA_DIEN = 3500;
+const long long NUOC_KHOI = 10000;     // 1 khoi nuoc
+const long long NUOC_NGUOI = 50000;    // 1 nguoi / thang
+const long long RAC = 10000;
+const long long INTERNET = 20000;
+const long long GUI_XE = 20000;       // 1 xe / thang
 
 
 //  CAC HAM NHAP DU LIEU (nhap sai thi bao va hoi lai, khong lam hong chuong trinh)
