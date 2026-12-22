@@ -69,11 +69,11 @@ double TienNuoc::tinhTien() const {
 // 5. LOP TIEN NUOC THEO DAU NGUOI
 
 TienNuocTheoDauNguoi::TienNuocTheoDauNguoi(int nguoi, double tien)
-    : TienNuoc("Tien nuoc theo dau nguoi") {
+    : TienNuoc(nguoi, tien) {                      
+    TenKhoanThu = "Tien nuoc theo dau nguoi";      
     SoNguoi = nguoi;
     TienMoiNguoi = tien;
 }
-
 double TienNuocTheoDauNguoi::tinhTien() const {
     return SoNguoi * TienMoiNguoi;
 }
