@@ -92,37 +92,14 @@ double nhapThuc(string nhac, double mn, double mx) {
     }
 }
 
-// Doi doan s[batDau .. batDau+doDai-1] (toan chu so) thanh so nguyen
-int doiSo(string s, int batDau, int doDai) {
-    int kq = 0;
-    for (int i = 0; i < doDai; i++) kq = kq * 10 + (s[batDau + i] - '0');
-    return kq;
-}
-
-// Ngay dang dd/mm/yyyy
-bool ngayHopLe(string s) {
-    if (s.size() != 10 || s[2] != '/' || s[5] != '/') return false;
-    for (int i = 0; i < 10; i++) {
-        if (i == 2 || i == 5) continue;
-        if (s[i] < '0' || s[i] > '9') return false;
-    }
-    int d = doiSo(s, 0, 2), m = doiSo(s, 3, 2), y = doiSo(s, 6, 4);
-    int ngayToiDa[12] = {31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-    if (y < 2000 || y > 2100 || m < 1 || m > 12) return false;
-    return d >= 1 && d <= ngayToiDa[m - 1];
-}
-
-string nhapNgay(string nhac) {
+// Nhap ngay dang dd/mm/yyyy, tra ve doi tuong Ngay (sai thi hoi lai)
+Ngay nhapNgay(string nhac) {
     while (true) {
         string s = docDong(nhac);
-        if (ngayHopLe(s)) return s;
+        Ngay n;
+        if (Ngay::tuChuoi(s, n)) return n;
         cout << "  Ngay khong hop le, nhap dang dd/mm/yyyy.\n";
     }
-}
-
-// dd/mm/yyyy -> yyyymmdd, de so sanh hai ngay
-int ngaySo(string s) {
-    return doiSo(s, 6, 4) * 10000 + doiSo(s, 3, 2) * 100 + doiSo(s, 0, 2);
 }
 
 // Nhap thang + nam, tra ve dang yyyymm (vd 202612)
@@ -258,9 +235,9 @@ void Menu::lapHopDong() {
         baoLoi("Phong dang co hop dong hieu luc.");
         return;
     }
-    string ngayBD = nhapNgay("Ngay bat dau (dd/mm/yyyy): ");
-    string ngayKT = nhapNgay("Ngay ket thuc du kien (dd/mm/yyyy): ");
-    while (ngaySo(ngayKT) < ngaySo(ngayBD)) {
+    Ngay ngayBD = nhapNgay("Ngay bat dau (dd/mm/yyyy): ");
+    Ngay ngayKT = nhapNgay("Ngay ket thuc du kien (dd/mm/yyyy): ");
+    while (ngayKT < ngayBD) {
         cout << "  Ngay ket thuc khong duoc truoc ngay bat dau.\n";
         ngayKT = nhapNgay("Ngay ket thuc du kien (dd/mm/yyyy): ");
     }
@@ -299,11 +276,7 @@ void Menu::traPhong() {
         baoLoi("Khong tim thay hop dong.");
         return;
     }
-    string ngay = nhapNgay("Ngay tra phong (dd/mm/yyyy): ");
-    if (ngaySo(ngay) < ngaySo(kho.dsHopDong[vt].getNgayBatDau())) {
-        baoLoi("Ngay tra truoc ngay bat dau hop dong.");
-        return;
-    }
+    Ngay ngay = nhapNgay("Ngay tra phong (dd/mm/yyyy): ");
     string loi = kho.dsHopDong[vt].traPhong(ngay);
     if (loi != "") {
         baoLoi(loi);
