@@ -1,0 +1,13 @@
+# AI_LOG – NHẬT KÝ SỬ DỤNG AI
+
+| STT | Công cụ | Câu hỏi | Prompt chính | Phần đã dùng | Phần đã sửa hoặc bác bỏ | Lý do |
+|---|---|---|---|---|---|---|
+| 01 | Gemini | Giải thích lỗi phạm vi truy cập private | Cung cấp ảnh báo lỗi và yêu cầu giải thích nguyên nhân | Hướng dẫn xác định lỗi truy cập thuộc tính private | Thêm các hàm getter trong vùng public để truy cập dữ liệu phù hợp | Chương trình vẫn chạy nhưng xuất hiện lỗi phạm vi truy cập |
+| 02 | ChatGPT | Giải thích và chỉnh sửa sơ đồ UML | Phân tích sơ đồ UML của hệ thống quản lý phòng trọ, kiểm tra quan hệ kế thừa giữa các lớp | Cách thể hiện quan hệ kế thừa giữa ba lớp phòng | Điều chỉnh sơ đồ và bảng giải thích quan hệ kế thừa cha – con | Đảm bảo UML thống nhất với yêu cầu đề bài |
+| 03 | ChatGPT | Giải thích Template Method | Giải thích cách sử dụng Template Method trong lớp HoaDonThang và ý nghĩa của các phương thức ảo | Cách tổ chức phương thức và sử dụng virtual | Đơn giản hóa cách giải thích, giữ nguyên logic code | Hiểu rõ mẫu thiết kế được sử dụng |
+| 04 | ChatGPT | Giải thích hàm TinhTongTien | Giải thích hàm TinhTongTien, nguồn dữ liệu đầu vào và cách tính tổng tiền từ danh sách các khoản thu | Cách sử dụng vector và vòng lặp để tính tổng tiền | Điều chỉnh cách trình bày để dễ hiểu khi thuyết trình | Hiểu rõ luồng xử lý dữ liệu |
+| 05 | ChatGPT | Tách code thành file .h và .cpp | Hướng dẫn phân chia khai báo lớp trong file header và định nghĩa phương thức trong file cpp | Cách tổ chức hai file mã nguồn | Điều chỉnh tên file và cách khai báo phù hợp với chương trình | Giúp code rõ ràng và dễ tích hợp với nhóm |
+| 06 | ChatGPT | Hỗ trợ cài đặt chương trình và kiểm thử | Giải thích chương trình quản lý tiền thuê nhà trọ, hướng dẫn tổ chức mã nguồn .h, .cpp và giải thích chức năng từng lớp | Gợi ý code, giải thích các lớp, hỗ trợ tìm lỗi | Sửa các nội dung chưa phù hợp với code thực tế, loại bỏ những ý tưởng chưa chính xác | Đảm bảo chương trình đúng yêu cầu, dễ hiểu và dễ kiểm tra |
+| 07 | Gemini | Giải thích dấu tham chiếu & | Giải thích cách sử dụng tham chiếu trong C++ | Cách hiểu tham chiếu là tên gọi khác của dữ liệu gốc, không copy dữ liệu | Không sửa code | Chưa nắm rõ sự khác nhau giữa truyền tham trị và truyền tham chiếu |
+| 08 | Gemini | Phân biệt private và protected | Giải thích sự khác nhau giữa private và protected trong C++ | So sánh phạm vi truy cập và ví dụ minh họa | Không sửa code | Chưa nắm rõ sự khác nhau về phạm vi truy cập |
+| 09 | ChatGPT | Phân biệt hàm ảo và hàm thuần ảo | Giải thích sự khác nhau giữa hàm ảo và hàm thuần ảo trong C++ | Cách sử dụng hàm thuần ảo trong lớp cơ sở trừu tượng | Điều chỉnh cách giải thích cho phù hợp với chương trình thực tế | Hiểu rõ tính đa hình và cách tổ chức các lớp |
