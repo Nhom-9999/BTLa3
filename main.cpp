@@ -1,7 +1,7 @@
 #include "Menu.h"
 
 int main() {
-    menu Menu;
-    Menu.chay();
+    Menu menu;
+    menu.chay();
     return 0;
 }
