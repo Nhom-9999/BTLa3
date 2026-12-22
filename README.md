@@ -46,6 +46,7 @@ Nếu dùng Dev-C++: tạo project, thêm **tất cả file `.cpp`** vào projec
 | 10 | Thống kê thu theo tháng |
 | 11 | Danh sách phòng |
 | 12 | Danh sách hợp đồng |
+| 13 | Xem chi tiết phòng |
 | 0 | Thoát |
 
 ## 4. Hướng dẫn sử dụng nhanh
