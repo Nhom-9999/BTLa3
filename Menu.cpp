@@ -144,7 +144,7 @@ void Menu::chay() {
     int chon;
     do {
         hienThi();
-        chon = (int)nhapSo("Chon: ", 0, );
+        chon = (int)nhapSo("Chon: ", 0, 13 );
         switch (chon) {
             case 1: themPhong(); break;
             case 2: themNguoiThue(); break;
