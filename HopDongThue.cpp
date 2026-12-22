@@ -5,8 +5,8 @@ using namespace std;
 
 HopDongThue::HopDongThue() : giaThue(0), soNguoiToiDa(1), dangHieuLuc(true) {}
 
-HopDongThue::HopDongThue(string maHD, string maPhong, string ngayBatDau,
-                         string ngayKetThuc, double giaThue, int soNguoiToiDa)
+HopDongThue::HopDongThue(string maHD, string maPhong, Ngay ngayBatDau,
+                         Ngay ngayKetThuc, double giaThue, int soNguoiToiDa)
     : maHD(maHD), maPhong(maPhong), ngayBatDau(ngayBatDau), ngayKetThuc(ngayKetThuc),
       giaThue(giaThue), soNguoiToiDa(soNguoiToiDa <= 0 ? 1 : soNguoiToiDa), dangHieuLuc(true) {}
 
@@ -20,8 +20,9 @@ string HopDongThue::themNguoiOGhep(const NguoiThue& nt) {
     return "";
 }
 
-string HopDongThue::traPhong(const string& ngayTra) {
+string HopDongThue::traPhong(const Ngay& ngayTra) {
     if (!dangHieuLuc) return "Hop dong nay da duoc tra phong truoc do.";
+    if (ngayTra < ngayBatDau) return "Ngay tra truoc ngay bat dau hop dong.";
     ngayKetThuc = ngayTra;
     dangHieuLuc = false;
     return "";
@@ -42,7 +43,8 @@ void HopDongThue::xuat() const {
     cout << "------------------------------------------------------------\n";
     cout << "Ma HD: " << maHD << " | Phong: " << maPhong
          << " | Gia: " << fixed << setprecision(0) << giaThue << " VND\n";
-    cout << "Thoi han: " << ngayBatDau << " -> " << ngayKetThuc << endl;
+    cout << "Thoi han: " << ngayBatDau << " -> " << ngayKetThuc
+         << " (" << soNgayThue() << " ngay)" << endl;
     cout << "Trang thai: " << (dangHieuLuc ? "DANG THUE" : "DA TRA PHONG")
          << " | So nguoi: " << dsNguoiO.size() << "/" << soNguoiToiDa << endl;
     cout << "Danh sach nguoi o:\n";
@@ -54,8 +56,9 @@ void HopDongThue::xuat() const {
 
 string HopDongThue::getMaHD() const { return maHD; }
 string HopDongThue::getMaPhong() const { return maPhong; }
-string HopDongThue::getNgayBatDau() const { return ngayBatDau; }
-string HopDongThue::getNgayKetThuc() const { return ngayKetThuc; }
+Ngay HopDongThue::getNgayBatDau() const { return ngayBatDau; }
+Ngay HopDongThue::getNgayKetThuc() const { return ngayKetThuc; }
+int HopDongThue::soNgayThue() const { return ngayKetThuc - ngayBatDau; }
 double HopDongThue::getGiaThue() const { return giaThue; }
 int HopDongThue::getSoNguoiToiDa() const { return soNguoiToiDa; }
 bool HopDongThue::isDangHieuLuc() const { return dangHieuLuc; }
