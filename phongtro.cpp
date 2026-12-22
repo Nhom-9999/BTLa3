@@ -43,7 +43,7 @@ void PhongTro::setTrangThai(string tt) {
 void PhongTro::hienThiThongTinChung() const {
     cout << "\nSo phong: " << SoPhong;
     cout << "\nDien tich: " << DienTich;
-    cout << "\nGia thue: " << GiaThue;
+    cout << "\nGia thue: " << (long long)GiaThue;
     cout << "\nTrang thai: " << TrangThai;
 }
 
