@@ -148,12 +148,14 @@ void KhoDuLieu::tai(string tep) {
             dsNguoi.push_back(NguoiThue(v[1], v[2], v[3]));
         }
         else if (loai == "H" && v.size() >= 8) {
-            HopDongThue hd(v[1], v[2], v[3], v[4], atof(v[5].c_str()), atoi(v[6].c_str()));
+            Ngay ngayBD, ngayKT;
+            if (!Ngay::tuChuoi(v[3], ngayBD) || !Ngay::tuChuoi(v[4], ngayKT)) continue;   // dong hong
+            HopDongThue hd(v[1], v[2], ngayBD, ngayKT, atof(v[5].c_str()), atoi(v[6].c_str()));
             for (size_t i = 8; i < v.size(); i++) {
                 int vt = timNguoi(v[i]);
                 if (vt >= 0) hd.themNguoiOGhep(dsNguoi[vt]);
             }
-            if (atoi(v[7].c_str()) == 0) hd.traPhong(v[4]);   // hop dong da ket thuc
+            if (atoi(v[7].c_str()) == 0) hd.traPhong(ngayKT);   // hop dong da ket thuc
             dsHopDong.push_back(hd);
         }
         else if (loai == "C" && v.size() == 10) {
