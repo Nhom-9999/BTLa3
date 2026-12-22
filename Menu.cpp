@@ -1,6 +1,7 @@
 #include "Menu.h"
 #include <cstdlib>
 #include <iostream>
+#include <iomanip>
 #include "QuanLyKhoanThu.h"
 using namespace std;
 
@@ -135,6 +136,7 @@ void Menu::hienThi() const {
     cout << "10. Thong ke thu theo thang\n";
     cout << "11. Danh sach phong\n";
     cout << "12. Danh sach hop dong\n";
+    cout << "13. Xem chi tiet phong\n";
     cout << " 0. Thoat\n";
 }
 
@@ -142,7 +144,7 @@ void Menu::chay() {
     int chon;
     do {
         hienThi();
-        chon = (int)nhapSo("Chon: ", 0, 12);
+        chon = (int)nhapSo("Chon: ", 0, );
         switch (chon) {
             case 1: themPhong(); break;
             case 2: themNguoiThue(); break;
@@ -156,6 +158,7 @@ void Menu::chay() {
             case 10: thongKeThu(); break;
             case 11: danhSachPhong(); break;
             case 12: danhSachHopDong(); break;
+            case 13: xemChiTietPhong(); break;
         }
     } while (chon != 0);
 }
@@ -427,4 +430,43 @@ void Menu::danhSachHopDong() const {
         return;
     }
     for (size_t i = 0; i < kho.dsHopDong.size(); i++) kho.dsHopDong[i].xuat();
+}
+
+// ---------- 13. Xem chi tiet phong ----------
+void Menu::xemChiTietPhong() {
+    string ma = nhapChuoi("So phong: ");
+    PhongTro* p = kho.timPhong(ma);
+    if (p == NULL) {
+        baoLoi("Khong tim thay phong.");
+        return;
+    }
+    cout << defaultfloat << setprecision(15);   
+    p->hienThiThongTin();
+    cout << '\n';
+
+    // Hop dong dang thue va nguoi o
+    int vtHD = kho.timHopDongHieuLuc(ma);
+    if (vtHD < 0) cout << "Phong chua co hop dong hieu luc.\n";
+    else kho.dsHopDong[vtHD].xuat();
+
+    // Chi so dien nuoc
+    int vtCS = kho.timChiSoMoiNhat(ma);
+    if (vtCS < 0) cout << "Chua co chi so dien nuoc.\n";
+    else {
+        const ChiSo& c = kho.dsChiSo[vtCS];
+        cout << "Chi so thang " << tenThang(c.thang) << ": dien " << c.dienMoi;
+        if (c.nuocTheoKhoi == 1) cout << ", nuoc " << c.nuocMoi;
+        cout << '\n';
+    }
+
+    // Cac hoa don chua thanh toan
+    long long tongNo = 0;
+    const vector<HoaDon>& ds = kho.hoaDon.getDsHoaDon();
+    for (size_t i = 0; i < ds.size(); i++) {
+        if (ds[i].getMaPhong() == ma && !ds[i].isDaThanhToan()) {
+            cout << "No thang " << ds[i].getThang() << ": " << ds[i].getTongTien() << " dong\n";
+            tongNo += ds[i].getTongTien();
+        }
+    }
+    cout << "Tong no: " << tongNo << " dong\n";
 }
