@@ -190,9 +190,9 @@ void Menu::luu() const {
 
 // ---------- 1. Them phong ----------
 void Menu::themPhong() {
-    string ma = nhapChuoi("Ma phong: ");
+    string ma = nhapChuoi("So phong: ");
     if (kho.timPhong(ma) != NULL) {
-        baoLoi("Ma phong da ton tai.");
+        baoLoi("So phong da ton tai.");
         return;
     }
     int loai = (int)nhapSo("Loai (1.Thuong 2.Gac lung 3.Khep kin): ", 1, 3);
@@ -248,7 +248,7 @@ void Menu::lapHopDong() {
         baoLoi("Ma hop dong da ton tai.");
         return;
     }
-    string maPhong = nhapChuoi("Ma phong: ");
+    string maPhong = nhapChuoi("So phong: ");
     PhongTro* p = kho.timPhong(maPhong);
     if (p == NULL) {
         baoLoi("Khong tim thay phong.");
@@ -317,7 +317,7 @@ void Menu::traPhong() {
 
 // ---------- 6. Nhap chi so dien nuoc ----------
 void Menu::nhapChiSo() {
-    string ma = nhapChuoi("Ma phong: ");
+    string ma = nhapChuoi("So phong: ");
     if (kho.timHopDongHieuLuc(ma) < 0) {
         baoLoi("Phong chua co hop dong hieu luc.");
         return;
@@ -365,7 +365,7 @@ void Menu::nhapChiSo() {
 
 // ---------- 7. Lap hoa don thang ----------
 void Menu::lapHoaDon() {
-    string ma = nhapChuoi("Ma phong: ");
+    string ma = nhapChuoi("So phong: ");
     int vtHD = kho.timHopDongHieuLuc(ma);
     if (vtHD < 0) {
         baoLoi("Phong chua co hop dong hieu luc.");
@@ -418,7 +418,7 @@ void Menu::lapHoaDon() {
 
 // ---------- 8. Thanh toan ----------
 void Menu::thanhToan() {
-    string ma = nhapChuoi("Ma phong: ");
+    string ma = nhapChuoi("So phong: ");
     int thang = nhapThang();
     kho.hoaDon.ThanhToan(ma, tenThang(thang));
     luu();
