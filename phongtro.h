@@ -42,7 +42,7 @@ public:
 };
 
 // 3. LOP PHONG GAC LUNG
-class PhongGacLung : public PhongTro {
+class PhongGacLung : public PhongThuong {
 public:
     PhongGacLung(string so, double dt, double gia, string tt);
 
@@ -50,7 +50,7 @@ public:
 };
 
 // 4. LOP PHONG KHEP KIN
-class PhongKhepKin : public PhongTro {
+class PhongKhepKin : public PhongGacLung {
 public:
     PhongKhepKin(string so, double dt, double gia, string tt);
 
